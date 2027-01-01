@@ -10,9 +10,6 @@ document.getElementById('pageTitle').textContent = `${CLASS_NAME} 班作業缺�
 // 暫存從後端抓回來的原始資料，方便在前端直接篩選座號而不用重複連線
 let rawData = { assignments: [], pending: [] };
 
-// 設定門檻值：「超過 9 份」即 > 9（10 份及以上）
-const UNSUBMITTED_LIMIT = 9;
-
 /**
  * 渲染「超過 9 份作業未繳」的警示區塊
  * 僅統計狀態為「未繳」的作業（不計入「請假」），並依試算表作業順序顯示項目
