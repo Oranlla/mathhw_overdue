@@ -5,148 +5,7 @@
   <!-- 讓網頁在手機與平板上能自動縮放成合適的閱讀比例 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>作業缺交查詢</title>
-  <style>
-    /* ================= CSS 變數設定區（統一管理配色） ================= */
-    :root {
-      --bg: #f5f7fa;          /* 頁面整體淺灰底色 */
-      --card: #ffffff;        /* 卡片白色背景 */
-      --text: #1f2937;        /* 主要深灰文字色 */
-      --muted: #6b7280;       /* 次要說明文字色 */
-      --border: #e5e7eb;      /* 邊框淺灰色 */
-      --red-bg: #fee2e2;      /* 「未繳」標籤淺紅底色 */
-      --red-text: #b91c1c;    /* 「未繳」標籤深紅文字 */
-      --purple-bg: #f3e8ff;   /* 「請假」標籤淺紫底色 */
-      --purple-text: #7e22ce; /* 「請假」標籤深紫文字 */
-      --green-bg: #dcfce7;    /* 「全數繳齊」提示淺綠底色 */
-      --green-text: #15803d;  /* 「全數繳齊」提示深綠文字 */
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 20px 14px;
-    }
-
-    /* 限制最大寬度並置中，讓電腦與手機版面都美觀 */
-    .container { max-width: 720px; margin: 0 auto; }
-
-    /* 頂部標題與搜尋控制列卡片 */
-    .header {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .header h1 { margin: 0; font-size: 1.4rem; }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-
-    /* 右側座號篩選框與重新載入按鈕 */
-    .controls { display: flex; gap: 8px; align-items: center; }
-    input[type="number"] {
-      width: 110px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    button {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: #fff;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button:hover { background: #1d4ed8; }
-
-    /* 各項作業卡片樣式 */
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 16px 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      margin-bottom: 14px;
-    }
-    .hw-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* 座號膠囊標籤排列區 */
-    .seat-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .badge-unsubmitted { background: var(--red-bg); color: var(--red-text); }
-    .badge-leave { background: var(--purple-bg); color: var(--purple-text); }
-    .badge-ok { background: var(--green-bg); color: var(--green-text); display: inline-block; }
-    .empty-msg { color: var(--muted); text-align: center; padding: 30px 10px; }
-
-    /* ================= 新增：超過 9 份未繳警示專區樣式 ================= */
-    .alert-card {
-      background: #fff5f5;
-      border: 2px solid #f87171;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.08);
-    }
-    .alert-header {
-      color: #b91c1c;
-      font-weight: 700;
-      font-size: 1.08rem;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .alert-item {
-      background: #ffffff;
-      border: 1px solid #fecaca;
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-    }
-    .alert-item:last-child { margin-bottom: 0; }
-    .alert-seat {
-      font-weight: 700;
-      color: #991b1b;
-      font-size: 1rem;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .alert-hw-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .hw-tag {
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-  </style>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="container">
@@ -171,7 +30,8 @@
       <div class="card empty-msg">資料讀取中，請稍候...</div>
     </div>
   </div>
-
+  
+  <!-- script區 -->
 <script>
   const CLASS_NAME = 'test'; // 每個班級只要改這一個數字
 </script>
